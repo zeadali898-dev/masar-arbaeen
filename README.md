@@ -25,7 +25,7 @@ Version 0.1 (test version, 5 December 2026).
 - No crowd map is called "live" without field data.
 
 ## Founder and lead developer
-Zaid Ali Muns (زيد علي مونس)
+Zaid Ali Mones Alyahya (زيد علي مونس ال يحيى)
 
 ## License
 MIT License. See the LICENSE file.
