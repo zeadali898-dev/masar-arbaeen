@@ -8,17 +8,36 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <header>
-    <h1 id="title">Masar Al-Arbaeen</h1>
-    <button id="langBtn">العربية</button>
-  </header>
-  <div id="searchBar">
-    <input type="text" id="searchInput" placeholder="Search by name">
-    <span id="searchMsg"></span>
-  </div>
-  <div id="map"></div>
+  <section id="screenLang" class="screen">
+    <h1 class="big">مسار الأربعين<br>Masar Al-Arbaeen</h1>
+    <p class="sub">اختر لغتك | Choose your language</p>
+    <div id="langList"></div>
+  </section>
+
+  <section id="screenWelcome" class="screen hidden">
+    <h1 id="welcomeTitle" class="big"></h1>
+    <p id="welcomeMsg" class="sub"></p>
+    <button id="guestBtn" class="primary"></button>
+    <button id="backBtn" class="link"></button>
+  </section>
+
+  <section id="screenMap" class="hidden">
+    <header>
+      <h1 id="title"></h1>
+      <button id="langBtn"></button>
+    </header>
+    <div id="searchBar">
+      <input type="text" id="searchInput">
+      <span id="searchMsg"></span>
+    </div>
+    <div id="notice"></div>
+    <div id="map"></div>
+  </section>
+
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-  <script src="locations.js"></script>
+  <script src="locales/ar.js"></script>
+  <script src="locales/en.js"></script>
+  <script src="data/locations.js"></script>
   <script src="app.js"></script>
 </body>
 </html>
