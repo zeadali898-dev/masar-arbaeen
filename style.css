@@ -1,8 +1,25 @@
+* { box-sizing: border-box; }
 body { margin: 0; font-family: Arial, sans-serif; }
+.hidden { display: none !important; }
+
+.screen { min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 24px; text-align: center; background: #1f3b2d; color: white; }
+.big { font-size: 28px; margin: 0 0 12px; line-height: 1.5; }
+.sub { font-size: 18px; margin: 0 0 24px; max-width: 420px; }
+
+#langList { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; width: 100%; max-width: 420px; }
+#langList button { padding: 14px 10px; font-size: 18px; border: 0; border-radius: 8px; cursor: pointer; background: white; color: #1f3b2d; }
+#langList button.off { opacity: 0.45; cursor: not-allowed; }
+#langList button small { display: block; font-size: 12px; margin-top: 4px; }
+
+.primary { padding: 14px 28px; font-size: 18px; border: 0; border-radius: 8px; cursor: pointer; background: white; color: #1f3b2d; }
+.link { background: none; border: 0; color: #cfe3d6; text-decoration: underline; margin-top: 16px; cursor: pointer; font-size: 16px; }
+
+#screenMap { display: flex; flex-direction: column; height: 100vh; height: 100dvh; }
 header { display: flex; justify-content: space-between; align-items: center; padding: 8px 16px; background: #1f3b2d; color: white; }
-h1 { font-size: 18px; margin: 0; }
-button { padding: 6px 12px; cursor: pointer; }
+header h1 { font-size: 18px; margin: 0; }
+header button { padding: 6px 12px; cursor: pointer; }
 #searchBar { padding: 8px 16px; background: #eef2ef; display: flex; align-items: center; gap: 12px; }
 #searchInput { flex: 1; max-width: 400px; padding: 6px 10px; font-size: 14px; }
 #searchMsg { color: #b00020; font-size: 14px; }
-#map { height: calc(100vh - 100px); }
+#notice { background: #fff3cd; color: #664d03; font-size: 13px; padding: 4px 16px; }
+#map { flex: 1; }
