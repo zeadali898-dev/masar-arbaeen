@@ -14,3 +14,9 @@
 
 ## Test result 2026-12-05
 - Map loads, language switch works, markers and popups work, search works (5 cases passed).
+- 
+## 2026-12-05 - Team and handover
+- Team: Zaid Ali Mones Alyahya (founder and lead developer). Claude (Anthropic) and ChatGPT (OpenAI) are used as AI assistants only. They do not own or maintain the project.
+- Intent: the project may be handed to an official institution (e.g. the Holy Shrine). Everything must be documented so another developer can continue.
+- Platform: web first, Android after testing.
+- Open points: AI chat timing (proposed: v0.5), final language list, Azeri script, Flutter vs web wrapper, ownership agreement before handover.
