@@ -17,8 +17,20 @@
   <section id="screenWelcome" class="screen hidden">
     <h1 id="welcomeTitle" class="big"></h1>
     <p id="welcomeMsg" class="sub"></p>
-    <button id="guestBtn" class="primary"></button>
+    <div class="roles">
+      <button id="visitorBtn" class="primary"></button>
+      <button id="mawkibBtn" class="role"></button>
+      <button id="lodgingBtn" class="role"></button>
+      <button id="guestBtn" class="role"></button>
+    </div>
     <button id="backBtn" class="link"></button>
+  </section>
+
+  <section id="screenOwner" class="screen hidden">
+    <h1 id="ownerTitle" class="big"></h1>
+    <p id="ownerMsg" class="sub"></p>
+    <button id="ownerToMap" class="primary"></button>
+    <button id="ownerBack" class="link"></button>
   </section>
 
   <section id="screenMap" class="hidden">
@@ -26,12 +38,17 @@
       <h1 id="title"></h1>
       <button id="langBtn"></button>
     </header>
-    <div id="searchBar">
+    <div id="tools">
       <input type="text" id="searchInput">
       <span id="searchMsg"></span>
     </div>
+    <div id="chips"></div>
     <div id="notice"></div>
-    <div id="map"></div>
+    <div id="mapWrap">
+      <div id="map"></div>
+      <button id="locBtn"></button>
+      <div id="card" class="hidden"></div>
+    </div>
   </section>
 
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
