@@ -1,25 +1,41 @@
 * { box-sizing: border-box; }
-body { margin: 0; font-family: Arial, sans-serif; }
+:root { --green: #1f3b2d; --gold: #c9a24b; }
+body { margin: 0; font-family: "Segoe UI", Tahoma, Arial, sans-serif; background: #f4f6f4; color: #1d2b24; }
 .hidden { display: none !important; }
 
-.screen { min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 24px; text-align: center; background: #1f3b2d; color: white; }
+.screen { min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 24px; text-align: center; background: linear-gradient(160deg, #163026, #2a5a43); color: white; }
 .big { font-size: 28px; margin: 0 0 12px; line-height: 1.5; }
-.sub { font-size: 18px; margin: 0 0 24px; max-width: 420px; }
-
+.sub { font-size: 18px; margin: 0 0 24px; max-width: 420px; line-height: 1.6; }
 #langList { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; width: 100%; max-width: 420px; }
-#langList button { padding: 14px 10px; font-size: 18px; border: 0; border-radius: 8px; cursor: pointer; background: white; color: #1f3b2d; }
+#langList button { padding: 14px 10px; font-size: 18px; border: 0; border-radius: 10px; cursor: pointer; background: white; color: var(--green); }
 #langList button.off { opacity: 0.45; cursor: not-allowed; }
 #langList button small { display: block; font-size: 12px; margin-top: 4px; }
 
-.primary { padding: 14px 28px; font-size: 18px; border: 0; border-radius: 8px; cursor: pointer; background: white; color: #1f3b2d; }
+.roles { display: flex; flex-direction: column; gap: 12px; width: 100%; max-width: 360px; }
+.primary { padding: 14px 28px; font-size: 18px; border: 0; border-radius: 24px; cursor: pointer; background: var(--gold); color: #1d2b24; }
+.role { padding: 13px 24px; font-size: 17px; border: 2px solid rgba(255,255,255,.7); border-radius: 24px; cursor: pointer; background: transparent; color: white; }
 .link { background: none; border: 0; color: #cfe3d6; text-decoration: underline; margin-top: 16px; cursor: pointer; font-size: 16px; }
 
 #screenMap { display: flex; flex-direction: column; height: 100vh; height: 100dvh; }
-header { display: flex; justify-content: space-between; align-items: center; padding: 8px 16px; background: #1f3b2d; color: white; }
+header { display: flex; justify-content: space-between; align-items: center; padding: 10px 16px; background: var(--green); color: white; border-bottom: 3px solid var(--gold); }
 header h1 { font-size: 18px; margin: 0; }
-header button { padding: 6px 12px; cursor: pointer; }
-#searchBar { padding: 8px 16px; background: #eef2ef; display: flex; align-items: center; gap: 12px; }
-#searchInput { flex: 1; max-width: 400px; padding: 6px 10px; font-size: 14px; }
-#searchMsg { color: #b00020; font-size: 14px; }
+header button { padding: 6px 14px; border: 0; border-radius: 16px; background: white; color: var(--green); cursor: pointer; font-size: 14px; }
+#tools { padding: 8px 12px 4px; background: white; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+#searchInput { flex: 1; min-width: 180px; padding: 9px 14px; font-size: 15px; border: 1px solid #cfd8d3; border-radius: 20px; outline: none; }
+#searchMsg { color: #b00020; font-size: 13px; }
+#chips { display: flex; gap: 8px; padding: 6px 12px 10px; overflow-x: auto; background: white; }
+.chip { flex: none; padding: 6px 14px; border: 1px solid #cfd8d3; border-radius: 16px; background: white; cursor: pointer; font-size: 14px; }
+.chip.on { background: var(--green); color: white; border-color: var(--green); }
 #notice { background: #fff3cd; color: #664d03; font-size: 13px; padding: 4px 16px; }
-#map { flex: 1; }
+
+#mapWrap { position: relative; flex: 1; min-height: 0; }
+#map { position: absolute; inset: 0; }
+#locBtn { position: absolute; top: 56px; right: 10px; z-index: 1000; padding: 8px 14px; border: 0; border-radius: 18px; background: white; box-shadow: 0 1px 5px rgba(0,0,0,.35); cursor: pointer; font-size: 14px; }
+#card { position: absolute; left: 12px; right: 12px; bottom: 12px; z-index: 1000; background: white; border-radius: 14px; padding: 14px 16px; box-shadow: 0 2px 12px rgba(0,0,0,.35); }
+#card h2 { font-size: 17px; margin: 8px 0 4px; }
+#card p { margin: 0 0 10px; font-size: 14px; color: #44524a; }
+.badge { display: inline-block; color: white; font-size: 12px; padding: 2px 10px; border-radius: 10px; }
+.testTag { display: inline-block; margin-inline-start: 6px; font-size: 12px; color: #664d03; background: #fff3cd; padding: 2px 8px; border-radius: 10px; }
+.dir { display: inline-block; padding: 8px 18px; border-radius: 18px; background: var(--green); color: white; text-decoration: none; font-size: 14px; }
+.pin { background: none; border: 0; }
+.dot { display: block; width: 22px; height: 22px; margin: 3px; border-radius: 50%; border: 3px solid white; box-shadow: 0 1px 4px rgba(0,0,0,.5); }
