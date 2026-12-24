@@ -1,60 +1,746 @@
 <!DOCTYPE html>
-<html lang="en" dir="ltr">
+<html lang="ar" dir="rtl">
+
 <head>
+
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Masar Al-Arbaeen</title>
-  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+
+  <meta name="viewport"
+        content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+
+  <meta name="theme-color" content="#082b24">
+
+  <meta name="description"
+        content="مسار الأربعين - دليل الزائر للخدمات والخرائط والتفويج العكسي">
+
+  <meta name="author"
+        content="Zaid Ali Mones Alyahya">
+
+  <title>مسار الأربعين | Masar Al-Arbaeen</title>
+
+  <!-- Background image -->
+
+  <link rel="preload"
+        href="sunset.webp"
+        as="image">
+
+  <!-- Leaflet Map -->
+
+  <link rel="stylesheet"
+        href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+
+  <!-- Main Design -->
+
   <link rel="stylesheet" href="style.css">
+
 </head>
+
 <body>
-  <section id="screenLang" class="screen">
-    <h1 class="big">مسار الأربعين<br>Masar Al-Arbaeen</h1>
-    <p class="sub">اختر لغتك | Choose your language</p>
-    <div id="langList"></div>
-  </section>
 
-  <section id="screenWelcome" class="screen hidden">
-    <h1 id="welcomeTitle" class="big"></h1>
-    <p id="welcomeMsg" class="sub"></p>
-    <div class="roles">
-      <button id="visitorBtn" class="primary"></button>
-      <button id="mawkibBtn" class="role"></button>
-      <button id="lodgingBtn" class="role"></button>
-      <button id="guestBtn" class="role"></button>
+  <!-- ==========================================
+       MASAR AL-ARBAEEN
+       VERSION 0.4
+       APPLICATION INTERFACE
+  =========================================== -->
+
+
+  <!-- ==========================================
+       01 - LANGUAGE SCREEN
+  =========================================== -->
+
+  <section id="screenLang"
+           class="screen language-screen">
+
+    <div class="language-brand">
+
+      <svg
+        class="brand-logo"
+        width="84"
+        height="96"
+        viewBox="0 0 100 115"
+        fill="none"
+        aria-hidden="true">
+
+        <path
+          d="M50 108
+             C41 96 12 69 12 43
+             A38 38 0 1 1 88 43
+             C88 69 59 96 50 108Z"
+          stroke="#E8BE68"
+          stroke-width="4"/>
+
+        <path
+          d="M29 58
+             Q29 41 50 29
+             Q71 41 71 58Z"
+          fill="#E8BE68"/>
+
+        <path
+          d="M50 29 V18"
+          stroke="#E8BE68"
+          stroke-width="3"/>
+
+        <path
+          d="M50 18 L64 22 L50 26Z"
+          fill="#BC2525"/>
+
+        <path
+          d="M27 63 H73"
+          stroke="#E8BE68"
+          stroke-width="4"
+          stroke-linecap="round"/>
+
+        <path
+          d="M33 68 H67"
+          stroke="#E8BE68"
+          stroke-width="3"
+          stroke-linecap="round"/>
+
+      </svg>
+
+      <h1 class="big brand-title">
+
+        مسار الأربعين
+
+        <br>
+
+        <span class="brand-english"
+              lang="en"
+              dir="ltr">
+
+          Masar Al-Arbaeen
+
+        </span>
+
+      </h1>
+
+      <p class="brand-description">
+
+        دليلك في رحلة الأربعين
+
+      </p>
+
     </div>
-    <button id="backBtn" class="link"></button>
+
+    <div class="language-content">
+
+      <p class="sub">
+
+        اختر لغتك
+
+        <br>
+
+        <span lang="en" dir="ltr">
+
+          Choose your language
+
+        </span>
+
+      </p>
+
+      <div id="langList"></div>
+
+    </div>
+
   </section>
 
-  <section id="screenOwner" class="screen hidden">
-    <h1 id="ownerTitle" class="big"></h1>
-    <p id="ownerMsg" class="sub"></p>
-    <button id="ownerToMap" class="primary"></button>
-    <button id="ownerBack" class="link"></button>
+
+  <!-- ==========================================
+       02 - MAIN WELCOME SCREEN
+  =========================================== -->
+
+  <section id="screenWelcome"
+           class="screen hidden welcome-screen">
+
+    <!-- Official background -->
+
+    <div class="hero"
+         aria-hidden="true">
+
+      <img
+        class="hero-image"
+        src="sunset.webp"
+        alt=""
+        width="756"
+        height="1344"
+        fetchpriority="high"
+        style="width:100%; height:100%; object-fit:cover; display:block;">
+
+      <div class="hero-overlay"></div>
+
+    </div>
+
+
+    <!-- Main content -->
+
+    <main class="welcome-content">
+
+      <!-- Application identity -->
+
+      <div class="welcome-brand">
+
+        <svg
+          class="welcome-logo"
+          width="64"
+          height="74"
+          viewBox="0 0 100 115"
+          fill="none"
+          aria-hidden="true">
+
+          <path
+            d="M50 108
+               C41 96 12 69 12 43
+               A38 38 0 1 1 88 43
+               C88 69 59 96 50 108Z"
+            stroke="#E8BE68"
+            stroke-width="4"/>
+
+          <path
+            d="M29 58
+               Q29 41 50 29
+               Q71 41 71 58Z"
+            fill="#E8BE68"/>
+
+          <path
+            d="M50 29 V18"
+            stroke="#E8BE68"
+            stroke-width="3"/>
+
+          <path
+            d="M50 18 L64 22 L50 26Z"
+            fill="#BC2525"/>
+
+          <path
+            d="M27 63 H73"
+            stroke="#E8BE68"
+            stroke-width="4"
+            stroke-linecap="round"/>
+
+          <path
+            d="M33 68 H67"
+            stroke="#E8BE68"
+            stroke-width="3"
+            stroke-linecap="round"/>
+
+        </svg>
+
+        <div class="welcome-brand-text">
+
+          <div class="official-app-name"
+               lang="ar"
+               dir="rtl">
+
+            مسار الأربعين
+
+          </div>
+
+          <div class="official-app-english"
+               lang="en"
+               dir="ltr">
+
+            MASAR AL-ARBAEEN
+
+          </div>
+
+        </div>
+
+      </div>
+
+
+      <!-- Welcome message -->
+
+      <h1 id="welcomeTitle"
+          class="big">
+      </h1>
+
+      <p id="welcomeMsg"
+         class="sub">
+      </p>
+
+
+      <!-- Main services -->
+
+      <div class="roles">
+
+        <!-- Reverse transport -->
+
+        <button id="depart"
+                class="primary departure-button"
+                type="button">
+        </button>
+
+
+        <!-- Visitor -->
+
+        <button id="visitorBtn"
+                class="primary visitor-button"
+                type="button">
+        </button>
+
+
+        <!-- Guest -->
+
+        <button id="guestBtn"
+                class="role glass-button"
+                type="button">
+        </button>
+
+
+        <!-- 3D map simulation -->
+
+        <button id="scene"
+                class="role scene-button"
+                type="button">
+        </button>
+
+
+        <!-- Service providers -->
+
+        <strong id="providers"
+                class="providers-title">
+        </strong>
+
+
+        <!-- Mawkib owner -->
+
+        <button id="mawkibBtn"
+                class="role glass-button"
+                type="button">
+        </button>
+
+
+        <!-- Hotel owner -->
+
+        <button id="lodgingBtn"
+                class="role glass-button"
+                type="button">
+        </button>
+
+      </div>
+
+
+      <!-- Change language -->
+
+      <button id="backBtn"
+              class="link language-button"
+              type="button">
+      </button>
+
+    </main>
+
   </section>
 
-  <section id="screenMap" class="hidden">
-    <header>
-      <h1 id="title"></h1>
-      <button id="langBtn"></button>
+
+  <!-- ==========================================
+       03 - TRANSPORT AND REGISTRATION
+  =========================================== -->
+
+  <dialog id="work"
+          class="work-dialog">
+  </dialog>
+
+
+  <!-- ==========================================
+       04 - OWNER SCREEN
+  =========================================== -->
+
+  <section id="screenOwner"
+           class="screen hidden">
+
+    <h1 id="ownerTitle"
+        class="big">
+    </h1>
+
+    <p id="ownerMsg"
+       class="sub">
+    </p>
+
+    <button id="ownerToMap"
+            class="primary"
+            type="button">
+    </button>
+
+    <button id="ownerBack"
+            class="link"
+            type="button">
+    </button>
+
+  </section>
+
+
+  <!-- ==========================================
+       05 - MAIN GIS MAP SCREEN
+  =========================================== -->
+
+  <section id="screenMap"
+           class="hidden">
+
+    <header class="map-header">
+
+      <div class="hl">
+
+        <button id="menuBtn"
+                class="menuBtn"
+                type="button"
+                aria-controls="panel"
+                aria-label="القائمة | Menu">
+
+          ☰
+
+        </button>
+
+        <h1 id="title"></h1>
+
+      </div>
+
+
+      <!-- Reverse transport -->
+
+      <button id="mapReturn"
+              type="button">
+      </button>
+
+
+      <!-- Change language -->
+
+      <button id="langBtn"
+              type="button">
+      </button>
+
     </header>
+
+
+    <!-- ==========================================
+         SEARCH SYSTEM
+    =========================================== -->
+
     <div id="tools">
-      <input type="text" id="searchInput">
-      <span id="searchMsg"></span>
+
+      <input type="text"
+             id="searchInput"
+             autocomplete="off"
+             aria-label="البحث | Search">
+
+      <span id="searchMsg"
+            role="status">
+      </span>
+
     </div>
-    <div id="chips"></div>
-    <div id="notice"></div>
-    <div id="mapWrap">
-      <div id="map"></div>
-      <button id="locBtn"></button>
-      <div id="card" class="hidden"></div>
+
+
+    <!-- Test warning -->
+
+    <div id="notice"
+         role="status">
     </div>
+
+
+    <!-- ==========================================
+         06 - EMERGENCY SERVICES
+    =========================================== -->
+
+    <div id="safetyBar">
+
+      <!-- Emergency call -->
+
+      <a id="emergencyBtn"
+         href="tel:911">
+
+        <span aria-hidden="true">
+
+          ☎
+
+        </span>
+
+        <span id="emergencyText"></span>
+
+      </a>
+
+
+      <!-- Nearest medical post -->
+
+      <button id="medicalQuick"
+              type="button">
+
+        <span aria-hidden="true">
+
+          ✚
+
+        </span>
+
+        <span id="medicalQuickText"></span>
+
+      </button>
+
+
+      <!-- Photo reporting -->
+
+      <button id="reportBtn"
+              type="button"
+              aria-haspopup="dialog">
+
+        <span aria-hidden="true">
+
+          📷
+
+        </span>
+
+        <span id="reportBtnText"></span>
+
+      </button>
+
+    </div>
+
+
+    <!-- ==========================================
+         07 - GIS MAP AND LAYERS
+    =========================================== -->
+
+    <div id="body">
+
+      <aside id="panel"
+             class="closed">
+
+        <div class="pHead">
+
+          <strong id="panelTitle"></strong>
+
+          <button id="panelClose"
+                  class="pClose"
+                  type="button"
+                  aria-label="إغلاق | Close">
+
+            ✕
+
+          </button>
+
+        </div>
+
+
+        <!-- Geographic categories -->
+
+        <h3 id="secLayers"></h3>
+
+        <div id="layerList"></div>
+
+
+        <!-- Base maps -->
+
+        <h3 id="secBase"></h3>
+
+        <div id="baseList"></div>
+
+
+        <!-- Nearest services -->
+
+        <h3 id="secNearest"></h3>
+
+        <div id="nearestList"></div>
+
+        <p id="nearestMsg"
+           role="status">
+        </p>
+
+
+        <!-- Places -->
+
+        <h3 id="secPlaces"></h3>
+
+        <div id="placeList"></div>
+
+      </aside>
+
+
+      <!-- Interactive map -->
+
+      <div id="mapWrap">
+
+        <div id="map"></div>
+
+
+        <!-- GPS -->
+
+        <button id="locBtn"
+                type="button">
+        </button>
+
+
+        <!-- Location information -->
+
+        <div id="card"
+             class="hidden">
+        </div>
+
+
+        <!-- Notifications -->
+
+        <div id="quickMsg"
+             class="hidden"
+             role="status">
+        </div>
+
+      </div>
+
+    </div>
+
   </section>
 
-  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+  <!-- ==========================================
+       08 - GEO REPORTING SYSTEM
+  =========================================== -->
+
+  <dialog id="reportDialog"
+          aria-labelledby="reportTitle">
+
+    <form id="reportForm">
+
+      <div class="reportHead">
+
+        <h2 id="reportTitle"></h2>
+
+        <button id="reportClose"
+                type="button"
+                aria-label="إغلاق | Close">
+
+          ✕
+
+        </button>
+
+      </div>
+
+
+      <!-- Report warning -->
+
+      <p id="reportNotice"
+         class="reportNotice">
+      </p>
+
+
+      <!-- Report category -->
+
+      <label for="reportType"
+             id="reportTypeLabel">
+      </label>
+
+      <select id="reportType" required>
+
+        <option value="crowd"
+                id="reportCrowd">
+        </option>
+
+        <option value="hazard"
+                id="reportHazard">
+        </option>
+
+        <option value="medical"
+                id="reportMedical">
+        </option>
+
+        <option value="conduct"
+                id="reportConduct">
+        </option>
+
+        <option value="other"
+                id="reportOther">
+        </option>
+
+      </select>
+
+
+      <!-- Image upload -->
+
+      <label for="reportPhoto"
+             id="reportPhotoLabel">
+      </label>
+
+      <input
+        id="reportPhoto"
+        type="file"
+        accept="image/jpeg,image/png,image/webp,image/heic,image/heif"
+        required
+      >
+
+      <img id="reportPreview"
+           class="hidden"
+           alt="">
+
+
+      <!-- Description -->
+
+      <label for="reportDescription"
+             id="reportDescLabel">
+      </label>
+
+      <textarea
+        id="reportDescription"
+        rows="3"
+        maxlength="1000"></textarea>
+
+
+      <!-- Privacy notice -->
+
+      <p id="reportPrivacy"></p>
+
+
+      <!-- GPS information -->
+
+      <button id="reportGeo"
+              type="button">
+      </button>
+
+      <output id="reportGeoStatus"
+              aria-live="polite">
+      </output>
+
+
+      <!-- Local preview only -->
+
+      <button id="reportCheck"
+              type="submit"
+              class="primary">
+      </button>
+
+      <output id="reportResult"
+              aria-live="polite">
+      </output>
+
+    </form>
+
+  </dialog>
+
+
+  <!-- ==========================================
+       09 - JAVASCRIPT FILES
+  =========================================== -->
+
+  <!-- Leaflet GIS engine -->
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js">
+  </script>
+
+
+  <!-- Languages -->
+
   <script src="locales/ar.js"></script>
+
   <script src="locales/en.js"></script>
+
+
+  <!-- Geographic database -->
+
   <script src="data/locations.js"></script>
+
+
+  <!-- Main application -->
+
   <script src="app.js"></script>
+
+
+  <!-- Reverse transport system -->
+
+  <script src="return.js"></script>
+
 </body>
+
 </html>
